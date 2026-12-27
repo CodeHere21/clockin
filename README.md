@@ -3,8 +3,8 @@
 A work-from-home clock in/out tracker. The app is deliberately small; the Azure work
 around it is the point.
 
-**Live:** https://ambitious-bush-06ed08410.4.azurestaticapps.net/
-Every push to `main` deploys. Lint, 30 tests and a typecheck gate the deploy — a red
+**Live:** https://blue-river-0e9054810.6.azurestaticapps.net/
+Every push to `main` deploys. Lint, 37 tests and a typecheck gate the deploy — a red
 gate skips it entirely.
 
 ## Two tracks, in parallel
@@ -20,14 +20,26 @@ in it later.
 
 ## Status
 
-- [x] Azure free account + subscription
-- [x] Azure DevOps org `litovko89` + private project — org region **Central US**
-- [x] Billing linked, free grant live (1 parallel job, 1,800 min/month)
-- [x] Region decided: **East US 2**
-- [x] Frontend built, tested, building clean
-- [ ] $5 budget alert on the subscription
+> **Rebuilt 27 Dec 2026.** The original free-trial subscription was deleted for
+> inactivity after it expired in late October, taking the Static Web App and its URL
+> with it. Nothing was lost — the code, the pipeline and the clock entries all live
+> outside Azure — but the trial credit is gone for good, and the live URL changed.
+
+- [x] Azure subscription **Personal** — pay-as-you-go under a Microsoft Customer Agreement
+- [x] Region **East US 2** for resource groups and the future database. Static Web Apps
+      itself has no region; it reports `Global`.
+- [x] Frontend built, tested, building clean — 37 tests
 - [x] GitHub public repo [`clockin`](https://github.com/CodeHere21/clockin)
-- [x] Deployed to Azure Static Web Apps — **[live site](https://ambitious-bush-06ed08410.4.azurestaticapps.net/)**
+- [x] Deployed to Azure Static Web Apps in `rg-clockin-web` —
+      **[live site](https://blue-river-0e9054810.6.azurestaticapps.net/)**
+- [x] CI authorises by **workload identity federation (OIDC)** — no deployment token
+      stored in the repo, which is what Phase 3 asked for
+- [ ] **$5 budget alert** — created; confirm it saved *with an alert condition attached*.
+      Pay-as-you-go has no spending limit, so this is the only early warning.
+- [ ] **Azure DevOps billing needs relinking.** The org `litovko89` still exists, but its
+      billing pointed at the deleted subscription, so the free grant (1 parallel job,
+      1,800 min/month) is gone until Organization settings → Billing is pointed at
+      `Personal`. Not needed while CI runs on GitHub Actions; needed before Phase 3.
 - [ ] Azure CLI + `az bicep install`
 - [ ] Temurin JDK 25 (not needed until the backend)
 
